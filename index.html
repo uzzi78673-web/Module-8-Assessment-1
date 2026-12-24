@@ -18,6 +18,7 @@
 
         <script>
             document.getElementById("getData").addEventListener('click', getData);
+            document.getElementById("getList").addEventListener('click', getList);
 
             function getData(){
                 fetch('https://mysite.itvarsity.org/api/fetch/get-data/')
@@ -26,6 +27,16 @@
                     })
                     .then(function(data){
                         document.getElementById("message").innerHTML = data;
+                    })
+            }
+
+            function getList(){
+                fetch('https://mysite.itvarsity.org/api/fetch/get-list/')
+                    .then(function(response){
+                        return response.json();
+                    })
+                    .then(function(data){
+                        // 
                     })
             }
         </script>
