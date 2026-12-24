@@ -15,5 +15,19 @@
         <p id="posts"></p>
         <p id="message"></p>
         <p id="greeting"></p>
+
+        <script>
+            document.getElementById("getData").addEventListener('click', getData);
+
+            function getData(){
+                fetch('https://mysite.itvarsity.org/api/fetch/get-data/')
+                    .then(function(response){
+                        return response.text();
+                    })
+                    .then(function(data){
+                        document.getElementById("message").innerHTML = data;
+                    })
+            }
+        </script>
     </body>
 </html>
