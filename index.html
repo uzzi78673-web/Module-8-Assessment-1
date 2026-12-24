@@ -19,6 +19,7 @@
         <script>
             document.getElementById("getData").addEventListener('click', getData);
             document.getElementById("getList").addEventListener('click', getList);
+            document.getElementById("submitForm").addEventListener('click', submitForm);
 
             function getData(){
                 fetch('https://mysite.itvarsity.org/api/fetch/get-data/')
@@ -50,6 +51,24 @@
 
                         document.getElementById("posts").innerHTML = output;
                     })
+            }
+
+            function submitForm(e){
+                e.preventDefault();
+
+                const formData = new FormData(document.getElementById("myForm"));
+
+                fetch('https://mysite.itvarsity.org/api/fetch/send-data/', {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json, */*' },
+                    body: formData
+                })
+                .then(function(response){
+                    return response.text();
+                })
+                .then(function(data){
+                    document.getElementById("greeting").innerHTML = data;
+                });
             }
         </script>
     </body>
